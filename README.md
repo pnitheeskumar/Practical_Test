@@ -3,7 +3,7 @@
 A full-stack CRUD application built with:
 - **Backend:** ASP.NET Core Web API (.NET 10) with JWT Authentication
 - **Frontend:** React.js (Vite)
-- **Database:** Microsoft SQL Server (MSSQL) via Entity Framework Core
+- **Database:** MSSQL locally (default), plus **Render Free PostgreSQL** (`DATABASE_URL`) and **SQLite** (`USE_SQLITE=true`) support for free cloud deployment.
 
 ## Features
 1. **Admin Login** (`admin` / `admin1234`) protected with JWT Bearer tokens.
@@ -12,21 +12,23 @@ A full-stack CRUD application built with:
 
 ---
 
-## Deploy on Render (Single Web Service)
+## Deploy Free on Render
 
-This repository includes a multi-stage [Dockerfile](Dockerfile) and [render.yaml](render.yaml) that build the React frontend and serve it directly from the ASP.NET Core Web API on Render.
+This repository includes a multi-stage [Dockerfile](Dockerfile) and [render.yaml](render.yaml).
 
-1. Push this repository to **GitHub**.
-2. Go to [Render Dashboard](https://dashboard.render.com/) -> **New +** -> **Web Service** (or **Blueprint** using `render.yaml`).
-3. Select your GitHub repository and choose **Docker** as the runtime.
-4. Set the required **Environment Variables** in Render:
-   - `ConnectionStrings__DefaultConnection` = Your cloud MSSQL connection string (Render does not host MSSQL natively; use **Azure SQL Free Tier**, **Somee.com**, or **MonsterASP.NET**).
-   - `Jwt__Key` = Any 32+ character secret string (auto-generated if using `render.yaml`).
-5. Click **Deploy Web Service**. On startup, the API creates the tables and seeds `admin` / `admin1234` + 4 demo products.
+### Option A: Blueprint (Recommended — Free Web Service + Free PostgreSQL)
+1. Go to [Render Dashboard](https://dashboard.render.com/) -> **New +** -> **Blueprint**.
+2. Select your GitHub repository (`pnitheeskumar/Practical_Test`).
+3. Render automatically provisions a **free PostgreSQL database** (`producthub-db`) and your **free Docker web service** (`producthub-crud`) with `DATABASE_URL` and `Jwt__Key` wired up.
+4. Click **Apply**.
+
+### Option B: Web Service Only (Zero-config SQLite)
+If you create a **Web Service** manually instead of a Blueprint, just add one environment variable:
+- `USE_SQLITE` = `true`
 
 ---
 
-## Run Locally
+## Run Locally with MSSQL
 
 ### 1. Database (MSSQL)
 By default, `backend/appsettings.json` connects to:
